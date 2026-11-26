@@ -1,3 +1,10 @@
+<?php
+
+$conn = new Connection('ecommerce', 'user', 'password');
+$db = $conn->getConnection();
+
+?>
+
 <!DOCTYPE html>
 <html lang="it">
 <head>

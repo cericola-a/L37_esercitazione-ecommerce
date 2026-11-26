@@ -1,8 +1,6 @@
 <?php
 
-include './includes/Connection.php';
-
-$titoloPagina = 'Home';
+$titoloPagina = 'Carrello';
 include './includes/header.php';
 include './includes/navbar.php';
 
