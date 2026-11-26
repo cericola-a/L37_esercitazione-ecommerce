@@ -1,37 +1,26 @@
-<header class="d-flex justify-content-center py-3">
-    <nav class="nav nav-pills d-flex justify-content-center py-3">
-        <div>
-
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-                <li class="nav-item">
-                    <a href="#" class="nav-link" aria-current="page">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">Prodotti</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">Pricing</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">FAQs</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">About</a>
-                </li>
-            </ul>
-        </div>
-        <div class="col-6">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a href="#" class="nav-link" aria-current="page">Login</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link" aria-current="page">Registrati</a>
-                </li>
-            </ul>
-            
-</div>
-        </nav>
-
+<header class="position-sticky top-0 bg-white">
+    <nav class="nav nav-pills d-flex justify-content-center p-2">
+        <ul class="nav justify-content-center  mb-2">
+            <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-body-primary">Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-body-primary">Prodotti</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-body-primary">Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-body-primary">Carrello</a>
+            </li>
+        </ul>
+        <ul class="nav justify-content-end  mb-2 ms-4">
+            <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-dark bg-warning ms-2">Accedi</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link px-2 text-dark bg-warning ms-2">Registrati</a>
+            </li>
+        </ul>
+    </nav>
 </header>
