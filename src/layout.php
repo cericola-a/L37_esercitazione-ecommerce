@@ -21,6 +21,8 @@ include BASE_PATH . '/includes/footer.php';
 
 function verificaCampi(array $fields){
     
+    $tuttiCampi = []; //creo l'array vuoto per contenere i valori che inserisco dopo con il foreach
+
 foreach($fields as $campo){
     $campiMancanti = false;
     if(!isset($_POST[$campo])){
@@ -32,5 +34,9 @@ foreach($fields as $campo){
 
         echo "<div>Campo $campo non inviato!</div>";
     }
+
+    $tuttiCampi[] = $_POST[$campo]; //dopo il controllo di ogni campo il suo contenuto deve essere aggiunto all'array
 }
+
+    return $tuttiCampi; //la funzione mi restituisce l'array popolato con tutti i contenuti
 }

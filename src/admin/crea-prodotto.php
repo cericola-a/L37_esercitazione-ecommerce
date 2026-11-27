@@ -19,6 +19,8 @@ ob_start();
         <option value="1">Si</option>
         <option value="0">No</option>
     </select>
+
+    <input class="form-control" type="text" name="img" placeholder="Link immagine">
     
     <textarea class="form-control" name="descrizione" placeholder="Scrivi la descrizione del prodotto"></textarea>
 
@@ -28,14 +30,18 @@ ob_start();
 
 <?php
 
-$campiAspettati = ['nome', 'prezzo', 'categoria', 'disponibile', 'descrizione']; 
+$campiAspettati = ['nome', 'prezzo', 'categoria', 'disponibile', 'img', 'descrizione']; 
 
-verificaCampi($campiAspettati);
+$valori = verificaCampi($campiAspettati); //creo la variabile valori che conterrà l'array dei valori data dalla funzione
 
+//destrutturazione dell'array valori così mi preparo già le variabili con i contenuti di $_POST da utilizzare nella query di inserimento del prodotto nel db
+[$nome, $prezzo, $categoria, $disponibile, $img, $descrizione] = $valori;
+
+var_dump($nome, $prezzo, $categoria, $disponibile, $img, $descrizione);
 
 
 
 
 $content = ob_get_clean();
-layout($content, 'Home');
+layout($content, 'Crea Prodotto');
 
