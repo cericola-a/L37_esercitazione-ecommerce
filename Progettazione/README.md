@@ -29,3 +29,11 @@
 - PROFILO UTENTE;
 
 - ORDINI.
+
+
+## da fare
+
+- adattare classe auth affinchè legga il ruolo 
+- adattare le guardie ai ruoli che abbiamo nel sito
+- funzione isadmin, iscustomer, isguest
+- finire update

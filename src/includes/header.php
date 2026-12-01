@@ -1,7 +1,6 @@
 <?php
 
-$conn = new Connection('ecommerce', 'user', 'password');
-$db = $conn->getConnection();
+
 
 ?>
 
