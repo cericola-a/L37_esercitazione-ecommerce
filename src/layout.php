@@ -31,7 +31,7 @@ function verificaCampi(array $fields)
         if (!isset($_POST[$campo])) {
 
             echo "<div>Campo $campo non inviato!</div>";
-        } else if (empty($_POST[$campo])) {
+        } else if (empty($_POST[$campo]) && $_POST[$campo] === '') {
             echo "<div>Campo $campo non inviato!</div>";
         } else {
 

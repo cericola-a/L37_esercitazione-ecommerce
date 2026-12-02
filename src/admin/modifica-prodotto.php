@@ -3,30 +3,52 @@
 include '../layout.php';
 
 ob_start();
+
+$updateProduct = getProductsById($_GET['id']);
+
 ?>
 
 <h1> Modifica il prodotto </h1>
 
 
-<form method="POST">
-    <input class="form-control" type="text" name="nome" placeholder="Scrivi il nome del prodotto...">
-    <input class="form-control" type="number" name="prezzo" placeholder="Prezzo">
+<form method="POST"> 
+    <?php 
+
+        [
+            'id' => $id,
+            'nome' => $nome, 
+            'descrizione' => $descrizione,
+            'categoria' => $categoria,
+            'prezzo' => $prezzo,
+            'disponibile' => $disponibile,
+            'nome_img' => $img
+        ] = $updateProduct;
+
+
+    ?>
+    <input class="form-control" type="text" name="nome" placeholder="Scrivi il nome del prodotto..." value = "<?=$nome?>">
+    <input class="form-control" type="number" name="prezzo" placeholder="Prezzo" value = "<?=$prezzo?>">
     <select class="form-control" name="categoria">
-        <option value="software">Software</option>
-        <option value="hardware">Hardware</option>
+        <option value="software" <?= $categoria === 'software' ? 'selected' : ''?>>Software</option>
+        <option value="hardware" <?= $categoria === 'hardware' ? 'selected' : ''?>>Hardware</option>
     </select>
     <select class="form-control" name="disponibile">
-        <option value="1">Si</option>
-        <option value="0">No</option>
+        <option value="1" <?= $disponibile == 1 ? 'selected' : ''?>>Si</option>
+        <option value="0" <?= $disponibile == 0 ? 'selected' : ''?>>No</option>
     </select>
 
-    <input class="form-control" type="text" name="img" placeholder="Link immagine">
+    <input class="form-control" type="text" name="img" placeholder="Link immagine" value = "<?=$img?>">
 
-    <textarea class="form-control" name="descrizione" placeholder="Scrivi la descrizione del prodotto"></textarea>
+    <textarea class="form-control" name="descrizione" placeholder="Scrivi la descrizione del prodotto"><?=$descrizione?></textarea>
 
     <button class="btn btn-primary">Salva</button>
 </form>
 
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    modificaProdotto($_GET['id']);
+}
+?>
 
 <?php
 function modificaProdotto($id)
@@ -38,9 +60,9 @@ function modificaProdotto($id)
     $db = $conn->getConnection();
     $campiAspettati = ['nome', 'prezzo', 'categoria', 'disponibile', 'img', 'descrizione'];
 
-    $esito = verificaCampi($campiAspettati); //creo la variabile valori che conterrà l'array dei valori data dalla funzione
+    $esito = verificaCampi($campiAspettati); 
 
-    //destrutturazione dell'array valori così mi preparo già le variabili con i contenuti di $_POST da utilizzare nella query di inserimento del prodotto nel db
+   
     if (!$esito['success']) {
         return;
     }
@@ -54,7 +76,13 @@ function modificaProdotto($id)
 
         //query inserimento TODO
         $query = "UPDATE prodotti
-        SET ";
+        SET nome = :nome,
+            descrizione = :descrizione,
+            categoria = :categoria,
+            prezzo = :prezzo,
+            disponibile = :disponibile,
+            nome_img = :img
+        WHERE id = :id"; 
 
         $sql = $db->prepare($query);
 
@@ -64,6 +92,7 @@ function modificaProdotto($id)
         $sql->bindParam(':prezzo', $prezzo);
         $sql->bindParam(':disponibile', $disponibile);
         $sql->bindParam(':img', $img);
+        $sql->bindParam(':id', $id);
 
 
         $sql->execute();
@@ -71,10 +100,10 @@ function modificaProdotto($id)
         echo $e->getMessage();
     }
 
-
+    
 }
 
-// modificaProdotto();
+
 
 
 
