@@ -29,11 +29,14 @@ ob_start();
 
 
 <?php
-function creaProdotto()
+function modificaProdotto($id)
 {
+    
+
+
     $conn = new Connection('ecommerce', 'user', 'password');
     $db = $conn->getConnection();
-    $campiAspettati = ['id','nome', 'prezzo', 'categoria', 'disponibile', 'img', 'descrizione'];
+    $campiAspettati = ['nome', 'prezzo', 'categoria', 'disponibile', 'img', 'descrizione'];
 
     $esito = verificaCampi($campiAspettati); //creo la variabile valori che conterrà l'array dei valori data dalla funzione
 
@@ -45,12 +48,13 @@ function creaProdotto()
     [$nome, $prezzo, $categoria, $disponibile, $img, $descrizione] = $esito['campi'];
 
     
-    $prezzo = (float) $prezzo;
+
 
     try {
 
         //query inserimento TODO
-        $query = "INSERT INTO prodotti (nome, descrizione, categoria, prezzo, disponibile, nome_img) VALUE (:nome, :descrizione, :categoria, :prezzo, :disponibile, :img)";
+        $query = "UPDATE prodotti
+        SET ";
 
         $sql = $db->prepare($query);
 
@@ -70,9 +74,10 @@ function creaProdotto()
 
 }
 
-creaProdotto();
+// modificaProdotto();
+
 
 
 $content = ob_get_clean();
-layout($content, 'Crea Prodotto');
+layout($content, 'Modifica Prodotto');
 
