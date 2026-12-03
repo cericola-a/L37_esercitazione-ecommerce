@@ -5,28 +5,29 @@ include '../layout.php';
 ob_start();
 ?>
 
-<h1> Crea il prodotto </h1>
+<div class="container">
+<h1 class="text-center"> Crea il prodotto </h1>
 
 
 <form method="POST">
     <input class="form-control" type="text" name="nome" placeholder="Scrivi il nome del prodotto...">
-    <input class="form-control" type="number" name="prezzo" placeholder="Prezzo">
-    <select class="form-control" name="categoria">
+    <input class="form-control mt-2" type="number" name="prezzo" placeholder="Prezzo">
+    <select class="form-control mt-2" name="categoria">
         <option value="software">Software</option>
         <option value="hardware">Hardware</option>
     </select>
-    <select class="form-control" name="disponibile">
+    <select class="form-control mt-2" name="disponibile">
         <option value="1">Si</option>
         <option value="0">No</option>
     </select>
 
-    <input class="form-control" type="text" name="img" placeholder="Link immagine">
+    <input class="form-control mt-2" type="text" name="img" placeholder="Link immagine">
 
-    <textarea class="form-control" name="descrizione" placeholder="Scrivi la descrizione del prodotto"></textarea>
+    <textarea class="form-control mt-2" name="descrizione" placeholder="Scrivi la descrizione del prodotto"></textarea>
 
-    <button class="btn btn-primary">Salva</button>
+    <button class="btn btn-primary mt-2">Salva</button>
 </form>
-
+</div>
 
 <?php
 function creaProdotto()

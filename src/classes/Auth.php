@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/../config.php';
-require_once BASE_PATH . '/classes/Connection.php';
-require_once BASE_PATH . '/classes/ErrorHelper.php';
+include __DIR__ . '/../config.php';
+include BASE_PATH . '/includes/Connection.php';
+include BASE_PATH . '/classes/ErrorHelper.php';
 
 /**
  * Gestisce la registrazione, l'autenticazione e la sessione dell'utente.

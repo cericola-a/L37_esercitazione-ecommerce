@@ -7,8 +7,8 @@ ob_start();
 $updateProduct = getProductsById($_GET['id']);
 
 ?>
-
-<h1> Modifica il prodotto </h1>
+<div class="container">
+<h1 class="text-center"> Modifica il prodotto </h1>
 
 
 <form method="POST"> 
@@ -27,23 +27,23 @@ $updateProduct = getProductsById($_GET['id']);
 
     ?>
     <input class="form-control" type="text" name="nome" placeholder="Scrivi il nome del prodotto..." value = "<?=$nome?>">
-    <input class="form-control" type="number" name="prezzo" placeholder="Prezzo" value = "<?=$prezzo?>">
-    <select class="form-control" name="categoria">
+    <input class="form-control mt-2" type="number" name="prezzo" placeholder="Prezzo" value = "<?=$prezzo?>">
+    <select class="form-control mt-2" name="categoria">
         <option value="software" <?= $categoria === 'software' ? 'selected' : ''?>>Software</option>
         <option value="hardware" <?= $categoria === 'hardware' ? 'selected' : ''?>>Hardware</option>
     </select>
-    <select class="form-control" name="disponibile">
+    <select class="form-control mt-2" name="disponibile">
         <option value="1" <?= $disponibile == 1 ? 'selected' : ''?>>Si</option>
         <option value="0" <?= $disponibile == 0 ? 'selected' : ''?>>No</option>
     </select>
 
-    <input class="form-control" type="text" name="img" placeholder="Link immagine" value = "<?=$img?>">
+    <input class="form-control mt-2" type="text" name="img" placeholder="Link immagine" value = "<?=$img?>">
 
-    <textarea class="form-control" name="descrizione" placeholder="Scrivi la descrizione del prodotto"><?=$descrizione?></textarea>
+    <textarea class="form-control mt-2" name="descrizione" placeholder="Scrivi la descrizione del prodotto"><?=$descrizione?></textarea>
 
-    <button class="btn btn-primary">Salva</button>
+    <button class="btn btn-primary mt-2">Modifica</button>
 </form>
-
+</div>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     modificaProdotto($_GET['id']);

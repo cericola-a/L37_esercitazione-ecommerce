@@ -1,7 +1,20 @@
 <?php
+include_once __DIR__ . '/../classes/Auth.php';
 
 
+$authUrls = [
+    'login' => BASE_URL . '/login.php',  
+    'register' => BASE_URL . '/register.php',  
+    'dashboard' => BASE_URL . '/admin/dashboard.php'  
+];
 
+$connData = [
+    'dbName' => 'ecommerce',
+    'dbUser' => 'user',
+    'dbPassword' => 'password',
+];
+
+$auth = new Auth($connData, $authUrls);
 ?>
 
 <!DOCTYPE html>

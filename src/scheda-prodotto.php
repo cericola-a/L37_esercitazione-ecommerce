@@ -1,22 +1,19 @@
 <?php
 
+include './layout.php';
 
-$titoloPagina = 'Nome del prodotto'; //da gestire dinamicamente
-include './includes/header.php';
-include './includes/navbar.php';
+ob_start();
+?>
 
-
-
-
+<h1 class="text-center"> Dettaglio Prodotto </h1>
 
 
 
 
 
+<?php
 
-
-
-
-include './includes/footer.php';
+$content = ob_get_clean();
+layout($content, 'Dettaglio Prodotto');
 
 
