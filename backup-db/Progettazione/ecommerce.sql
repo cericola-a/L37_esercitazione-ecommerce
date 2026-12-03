@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mysql:3306
--- Creato il: Dic 02, 2026 alle 17:11
+-- Creato il: Dic 03, 2026 alle 16:42
 -- Versione del server: 8.4.13
 -- Versione PHP: 8.3.37
 
@@ -157,7 +157,7 @@ ALTER TABLE `ordini`
 -- AUTO_INCREMENT per la tabella `prodotti`
 --
 ALTER TABLE `prodotti`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
 
 --
 -- AUTO_INCREMENT per la tabella `utenti`
