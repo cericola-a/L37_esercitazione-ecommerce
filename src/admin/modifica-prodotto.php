@@ -4,6 +4,12 @@ include '../layout.php';
 
 ob_start();
 
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    modificaProdotto($_GET['id']);
+}
+
+
 $updateProduct = getProductsById($_GET['id']);
 
 ?>
@@ -33,8 +39,8 @@ $updateProduct = getProductsById($_GET['id']);
         <option value="hardware" <?= $categoria === 'hardware' ? 'selected' : ''?>>Hardware</option>
     </select>
     <select class="form-control mt-2" name="disponibile">
-        <option value="1" <?= $disponibile == 1 ? 'selected' : ''?>>Si</option>
-        <option value="0" <?= $disponibile == 0 ? 'selected' : ''?>>No</option>
+        <option value="1" <?= $disponibile ? 'selected' : ''?>>Si</option>
+        <option value="0" <?= $disponibile ? 'selected' : ''?>>No</option>
     </select>
 
     <input class="form-control mt-2" type="text" name="img" placeholder="Link immagine" value = "<?=$img?>">
@@ -44,11 +50,7 @@ $updateProduct = getProductsById($_GET['id']);
     <button class="btn btn-primary mt-2">Modifica</button>
 </form>
 </div>
-<?php
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    modificaProdotto($_GET['id']);
-}
-?>
+
 
 <?php
 function modificaProdotto($id)

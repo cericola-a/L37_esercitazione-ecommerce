@@ -6,7 +6,7 @@ ob_start();
 
 $prodotti = getProducts();
 ?>
-
+<a class="btn btn-info" href="./crea-prodotto.php">Crea Prodotto</a>
 <table class="table">
     <thead>
         <tr>

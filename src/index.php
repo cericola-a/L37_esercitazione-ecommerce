@@ -14,6 +14,7 @@ $prodotti = getProducts();
         <?php foreach ($prodotti as $p):
 
             [
+                'id' => $id,    
                 'nome' => $nome,
                 'prezzo' => $prezzo,
                 'categoria' => $categoria,
@@ -33,7 +34,7 @@ $prodotti = getProducts();
                         <p class="card-text"><?= $descrizione ?></p>
                         <p><?= $prezzo ?> €</p>
                         <p class="card-text"><?=$disponibile ? 'Disponibile' : 'Non disponibile'?></p>
-                        <a href="#" class="btn btn-success <?= $disponibile ? '' : 'pe-none btn-danger text-decoration-line-through'?> ">Acquista</a>
+                        <a href="./scheda-prodotto.php?id=<?=$id?>" class="btn btn-success <?= $disponibile ? '' : 'pe-none btn-danger text-decoration-line-through'?> ">Acquista</a>
                     </div>
                 </div>
             </div>

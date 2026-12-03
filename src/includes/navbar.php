@@ -10,7 +10,7 @@
                 <a href=<?=BASE_URL?> class="nav-link px-2 text-body-primary">Home</a>
             </li>
             <li class="nav-item">
-                <a href="<?=BASE_URL . ''?>" class="nav-link px-2 text-body-primary">Dashboard</a>
+                <a href="<?=BASE_URL . 'admin/dashboard.php'?>" class="nav-link px-2 text-body-primary">Dashboard</a>
             </li>
             <li class="nav-item">
                 <a href="<?=BASE_URL . 'carrello.php'?>" class="nav-link px-2 text-body-primary">Carrello</a>

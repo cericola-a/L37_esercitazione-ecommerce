@@ -1,12 +1,16 @@
 <?php
+session_start();
 include __DIR__ . '/config.php';
 include __DIR__ . '/includes/Connection.php';
+include BASE_PATH . '/classes/CartSession.php';
 
 function layout($content, $titoloPagina)
 {
 
     include BASE_PATH . '/includes/header.php';
     include BASE_PATH . '/includes/navbar.php';
+
+    CartSession::setupCart();
 
 
 
@@ -116,4 +120,28 @@ function deleteProductById($id)
         echo $e->getMessage();
         return false;
     }
+}
+
+
+function getProductList(...$ids)
+{
+    $conn = new Connection('ecommerce', 'user', 'password');
+    $db = $conn->getConnection();
+
+    $idString = implode(', ', $ids);
+
+    try {
+
+
+        $sql = "SELECT * FROM prodotti WHERE id IN ($idString)";
+
+        $query = $db->query($sql);
+
+        return $query->fetchAll();
+
+
+    } catch (PDOException $e) {
+        echo $e->getMessage();
+    }
+
 }
