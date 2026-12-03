@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__ . '/../classes/Auth.php';
+include __DIR__ . '/../classes/Auth.php';
 
 
 $authUrls = [

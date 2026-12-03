@@ -1,6 +1,6 @@
 <?php
 include __DIR__ . '/config.php';
-include BASE_PATH . '/includes/Connection.php';
+include __DIR__ . '/includes/Connection.php';
 
 function layout($content, $titoloPagina)
 {

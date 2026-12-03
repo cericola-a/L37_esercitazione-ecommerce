@@ -1,11 +1,14 @@
 <?php
-include __DIR__ . '/../config.php';
-include BASE_PATH . '/includes/Connection.php';
+//include __DIR__ . '/../config.php';
+//include BASE_PATH . '/includes/Connection.php';
 include BASE_PATH . '/classes/ErrorHelper.php';
 
 /**
  * Gestisce la registrazione, l'autenticazione e la sessione dell'utente.
  */
+
+
+
 class Auth extends Connection{
 
     /** @var array{login: string|null, register: string|null, dashboard: string|null} URL dell'applicazione. */
