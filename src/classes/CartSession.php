@@ -3,15 +3,11 @@
 class CartSession
 {
 
-    static public function setupCart()
-    {
-
-        if (!$_SESSION['cart']) {
-
-            $_SESSION['cart'] = [];
-        }
-
+    static public function setupCart(){
+    if (!isset($_SESSION['cart'])) {
+        $_SESSION['cart'] = [];
     }
+}
     static public function addToCart(int $id)
     {
         CartSession::setupCart();

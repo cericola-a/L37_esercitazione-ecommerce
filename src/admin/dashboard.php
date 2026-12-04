@@ -2,6 +2,8 @@
 
 include '../layout.php';
 
+$auth->requireLogin();
+
 ob_start();
 
 $prodotti = getProducts();

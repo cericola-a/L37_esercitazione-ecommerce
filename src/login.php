@@ -2,6 +2,14 @@
 
 include './layout.php';
 
+
+
+$auth->requireGuest();
+
+if($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $auth->login($_POST);
+    }
+    
 ob_start();
 ?>
 
@@ -20,3 +28,4 @@ ob_start();
 
 $content = ob_get_clean();
 layout($content, 'Accedi');
+

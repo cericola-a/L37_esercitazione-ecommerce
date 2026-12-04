@@ -2,6 +2,12 @@
 
 include './layout.php';
 
+$auth->requireGuest();
+
+if($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $auth->register($_POST);
+}
+
 ob_start();
 ?>
 <div class="container">

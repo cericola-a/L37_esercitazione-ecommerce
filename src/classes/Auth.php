@@ -1,7 +1,6 @@
 <?php
-//include __DIR__ . '/../config.php';
-//include BASE_PATH . '/includes/Connection.php';
-include BASE_PATH . '/classes/ErrorHelper.php';
+
+require_once BASE_PATH . '/classes/ErrorHelper.php';
 
 /**
  * Gestisce la registrazione, l'autenticazione e la sessione dell'utente.
@@ -80,8 +79,12 @@ class Auth extends Connection{
             'nome' => $nome,
             'cognome' => $cognome,
             'email' => $email,
-            'password' => $password
-        ] = $this->validateFields(['nome','cognome','email','password'], $data, $this->urls['register']);
+            'password' => $password,
+            'indirizzo' => $indirizzo,
+        ] = $this->validateFields(['nome','cognome','email','password', 'indirizzo'], $data, $this->urls['register']);
+
+        $ruolo = 'cliente';
+
 
         //Preparo l'hash della password in modo che venga criptata
         $passwordHash = password_hash($password, PASSWORD_BCRYPT);
@@ -91,7 +94,7 @@ class Auth extends Connection{
             //Avvio una transazione in modo che, in caso di errore (per esempio con utente già esistente) le operazioni possano essere facilmente annullate
             $this->getConnection()->beginTransaction();
 
-            $sql = "INSERT INTO utenti (nome, cognome, email, password_hash) VALUE (:nome, :cognome, :email, :password_hash)";
+            $sql = "INSERT INTO utenti (nome, cognome, email, password_hash, indirizzo, ruolo) VALUE (:nome, :cognome, :email, :password_hash, :indirizzo, :ruolo)";
 
             $query = $this->getConnection()->prepare($sql);
 
@@ -99,6 +102,8 @@ class Auth extends Connection{
             $query->bindParam(':cognome',$cognome);
             $query->bindParam(':email',$email);
             $query->bindParam(':password_hash',$passwordHash);
+            $query->bindParam(':indirizzo',$indirizzo);
+            $query->bindParam(':ruolo',$ruolo);
 
             $query->execute();
 
@@ -153,7 +158,7 @@ class Auth extends Connection{
             //cambia l'ID dopo il login per impedire che un ID di sessione precedente venga riutilizzato
             session_regenerate_id(true);
 
-            unset($utente['password_hash']);//rimuovo la password così da no0n salvarla nella sessione
+            unset($utente['password_hash']);//rimuovo la password così da non salvarla nella sessione
 
             $_SESSION['user'] = $utente;
             $this->user =  $utente;
@@ -181,9 +186,11 @@ class Auth extends Connection{
 
         // Avvia una nuova sessione per mostrare il messaggio dopo il reindirizzamento.
         session_start();
+        session_regenerate_id(true);
+
+
         ErrorHelper::setMessage('Logout effettuato con successo', $redirectUrl);
 
-        header('Location: ' . ($redirectUrl ?? BASE_URL));
     }
 
     /**
